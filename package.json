@@ -1,0 +1,28 @@
+{
+	"name": "obsidian-extract-highlights",
+	"version": "2.0.0",
+	"description": "Distill long notes and transcripts into clean structured notes from your ==highlights==, <mark> tags, and optional **bold** passages.",
+	"main": "main.js",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"test": "node esbuild.config.mjs tests && node --test test/*.test.mjs"
+	},
+	"keywords": [
+		"obsidian",
+		"obsidian-plugin",
+		"highlights",
+		"progressive-summarization",
+		"markdown",
+		"transcript"
+	],
+	"author": "DevidCode",
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^20.12.7",
+		"esbuild": "0.20.2",
+		"obsidian": "latest",
+		"tslib": "2.6.2",
+		"typescript": "5.4.5"
+	}
+}

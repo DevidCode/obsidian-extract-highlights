@@ -1,0 +1,100 @@
+/* Extract Highlights to Note — Modal styles */
+
+.eh-preview-status {
+	font-size: 0.9em;
+	font-weight: 600;
+	color: var(--text-accent);
+	margin-bottom: 10px;
+}
+
+.eh-preview-box {
+	max-height: 220px;
+	overflow: auto;
+	padding: 10px 12px;
+	border-radius: 8px;
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-secondary);
+	font-family: var(--font-monospace);
+	font-size: 0.85em;
+	line-height: 1.45;
+	white-space: pre-wrap;
+	word-break: break-word;
+	margin: 12px 0;
+}
+
+.eh-modal-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+/* What's New modal */
+.eh-whatsnew-support {
+	margin: 10px 0 14px;
+	padding: 12px 14px;
+	border-radius: 10px;
+	border: 1px solid color-mix(in srgb, #2faee0 40%, var(--background-modifier-border));
+	background: color-mix(in srgb, #2faee0 10%, var(--background-secondary));
+}
+
+.eh-whatsnew-support-text {
+	margin: 0 0 10px;
+	font-size: 0.92em;
+	line-height: 1.4;
+}
+
+.eh-whatsnew-support-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+}
+
+.eh-whatsnew-kofi-btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 14px;
+	border-radius: 999px;
+	background: #2faee0;
+	color: #ffffff !important;
+	font-weight: 600;
+	font-size: 0.9em;
+	text-decoration: none !important;
+}
+
+.eh-whatsnew-kofi-btn:hover {
+	filter: brightness(1.08);
+}
+
+.eh-whatsnew-secondary-link {
+	font-size: 0.88em;
+}
+
+.eh-whatsnew-modal h3 {
+	margin-top: 14px;
+	margin-bottom: 6px;
+	font-size: 1em;
+}
+
+.eh-whatsnew-modal ul,
+.eh-whatsnew-modal ol {
+	margin-top: 0;
+	padding-left: 20px;
+}
+
+.eh-whatsnew-modal li {
+	margin-bottom: 5px;
+	line-height: 1.45;
+}
+
+.eh-whatsnew-footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid var(--background-modifier-border);
+	gap: 12px;
+}
