@@ -1,7 +1,7 @@
 {
 	"id": "extract-highlights",
 	"name": "Extract Highlights to Note",
-	"version": "2.0.1",
+	"version": "2.0.2",
 	"minAppVersion": "1.8.7",
 	"description": "Distill long notes and video transcripts into clean structured notes from ==highlights==, <mark> tags, and optional **bold** passages — preserving headings and timestamps.",
 	"author": "DevidCode",

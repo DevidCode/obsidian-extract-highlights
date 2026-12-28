@@ -8,6 +8,7 @@ import {
 	SettingDefinitionItem,
 	TFile,
 	normalizePath,
+	requireApiVersion,
 } from 'obsidian';
 import {
 	ExtractOptions,
@@ -466,7 +467,11 @@ class ExtractHighlightsSettingTab extends PluginSettingTab {
 	async setControlValue(key: string, value: unknown): Promise<void> {
 		(this.plugin.settings as unknown as Record<string, unknown>)[key] = value;
 		await this.plugin.saveSettings();
-		if (key === 'language') this.update();
+		if (key === 'language') {
+			if (requireApiVersion('1.13.0')) {
+				this.update();
+			}
+		}
 	}
 
 	getSettingDefinitions(): SettingDefinitionItem[] {
