@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-extract-highlights",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"description": "Distill long notes and transcripts into clean structured notes from your ==highlights==, <mark> tags, and optional **bold** passages.",
 	"main": "main.js",
 	"scripts": {

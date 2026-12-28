@@ -5,6 +5,7 @@ import {
 	Plugin,
 	PluginSettingTab,
 	Setting,
+	SettingDefinitionItem,
 	TFile,
 	normalizePath,
 } from 'obsidian';
@@ -83,13 +84,13 @@ export default class ExtractHighlightsPlugin extends Plugin {
 		const t = this.t();
 
 		this.addCommand({
-			id: 'extract-highlights-to-note',
+			id: 'extract-to-note',
 			name: t.cmdExtract,
 			callback: () => { void this.extractActiveNote(this.extractOptions(), this.settings.deleteOriginal); },
 		});
 
 		this.addCommand({
-			id: 'extract-highlights-with-options',
+			id: 'extract-with-options',
 			name: t.cmdExtractOptions,
 			callback: () => { void this.openPreviewModal(); },
 		});
@@ -458,7 +459,143 @@ class ExtractHighlightsSettingTab extends PluginSettingTab {
 		super(app, plugin);
 	}
 
+	getControlValue(key: string): unknown {
+		return this.plugin.settings[key as keyof ExtractHighlightsSettings];
+	}
+
+	async setControlValue(key: string, value: unknown): Promise<void> {
+		(this.plugin.settings as unknown as Record<string, unknown>)[key] = value;
+		await this.plugin.saveSettings();
+		if (key === 'language') this.update();
+	}
+
+	getSettingDefinitions(): SettingDefinitionItem[] {
+		const t = this.plugin.t();
+		return [
+			{
+				type: 'group',
+				heading: t.setGeneralHeading,
+				items: [
+					{
+						name: t.setLanguageName,
+						desc: t.setLanguageDesc,
+						control: {
+							type: 'dropdown',
+							key: 'language',
+							options: {
+								auto: t.setLangAuto,
+								en: 'English',
+								fr: 'Français',
+							},
+						},
+					},
+					{
+						name: t.setReleaseNotesName,
+						desc: t.setReleaseNotesDesc,
+						control: { type: 'toggle', key: 'showReleaseNotes' },
+					},
+				],
+			},
+			{
+				type: 'group',
+				heading: t.setExtractionHeading,
+				items: [
+					{
+						name: t.setKeepHeadingsName,
+						desc: t.setKeepHeadingsDesc,
+						control: { type: 'toggle', key: 'keepHeadings' },
+					},
+					{
+						name: t.setKeepTimestampsName,
+						desc: t.setKeepTimestampsDesc,
+						control: { type: 'toggle', key: 'keepTimestamps' },
+					},
+					{
+						name: t.setIncludeMarkName,
+						desc: t.setIncludeMarkDesc,
+						control: { type: 'toggle', key: 'includeHtmlMark' },
+					},
+					{
+						name: t.setIncludeBoldName,
+						desc: t.setIncludeBoldDesc,
+						control: { type: 'toggle', key: 'includeBold' },
+					},
+					{
+						name: t.setStripSyntaxName,
+						desc: t.setStripSyntaxDesc,
+						control: { type: 'toggle', key: 'stripHighlightSyntax' },
+					},
+				],
+			},
+			{
+				type: 'group',
+				heading: t.setOutputHeading,
+				items: [
+					{
+						name: t.setFormatName,
+						desc: t.setFormatDesc,
+						control: {
+							type: 'dropdown',
+							key: 'outputFormat',
+							options: {
+								bullets: t.formatBullets,
+								quotes: t.formatQuotes,
+								paragraphs: t.formatParagraphs,
+							},
+						},
+					},
+					{
+						name: t.setTargetFolderName,
+						desc: t.setTargetFolderDesc,
+						control: {
+							type: 'text',
+							key: 'targetFolder',
+							placeholder: t.setTargetFolderPlaceholder,
+						},
+					},
+					{
+						name: t.setFileSuffixName,
+						desc: t.setFileSuffixDesc,
+						control: {
+							type: 'text',
+							key: 'fileSuffix',
+							placeholder: t.defaultSuffix,
+						},
+					},
+					{
+						name: t.setNoteTypeName,
+						desc: t.setNoteTypeDesc,
+						control: {
+							type: 'text',
+							key: 'noteType',
+							placeholder: t.defaultNoteType,
+						},
+					},
+					{
+						name: t.setIncludeSourceName,
+						desc: t.setIncludeSourceDesc,
+						control: { type: 'toggle', key: 'includeSourceLink' },
+					},
+					{
+						name: t.setDeleteOriginalName,
+						desc: t.setDeleteOriginalDesc,
+						control: { type: 'toggle', key: 'deleteOriginal' },
+					},
+					{
+						name: t.setConfirmDeleteName,
+						desc: t.setConfirmDeleteDesc,
+						control: { type: 'toggle', key: 'confirmDeleteOriginal' },
+					},
+				],
+			},
+		];
+	}
+
 	display() {
+		this.renderLegacy();
+	}
+
+	private renderLegacy() {
 		const { containerEl } = this;
 		containerEl.empty();
 		const s = this.plugin.settings;
@@ -477,7 +614,7 @@ class ExtractHighlightsSettingTab extends PluginSettingTab {
 				.onChange(async (v) => {
 					s.language = v as LangSetting;
 					await this.plugin.saveSettings();
-					this.display();
+					this.renderLegacy();
 				}));
 
 		new Setting(containerEl)
